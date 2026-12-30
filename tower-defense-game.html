@@ -213,7 +213,7 @@ body.tray-open .shop{transform:translateX(0)}
 /* batch5-ghost-tray-title-perf: compact tray stats, ghost confirm, compact title */
 /* batch6-trap-nap-heist: 13 cats in tray (4x4), trap + nap heist */
 /* batch7-boons-recoil-counter: endless boon draft, prop recoil, own counter */
-/* batch8-aesthetics: cozy storybook design system, juice toggle */
+/* batch8-aesthetics batch8-1-cat-size: cozy storybook design system, juice toggle */
 .tower-list{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tower-name{font-size:.62rem}
 .tower-stats{font-size:.54rem;padding:1px 2px;letter-spacing:-.02em}
@@ -1482,7 +1482,7 @@ function draw(){drawCount++;drawDirty=false;if(Math.abs(canvas.clientWidth-viewW
  const fl=(state.map===0?1:0)*(.10+.05*Math.sin(tSec*9)+.03*Math.sin(tSec*23+1.7)),fg=ctx.createRadialGradient(480,150,4,480,150,80);fg.addColorStop(0,'rgba(255,150,60,'+Math.max(0,fl).toFixed(3)+')');fg.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=fg;ctx.beginPath();ctx.arc(480,150,80,0,Math.PI*2);ctx.fill();
  for(let m of state.motes){ctx.fillStyle='rgba(255,250,235,'+(0.05+0.045*Math.sin(tSec*.8+m.ph)).toFixed(3)+')';ctx.beginPath();ctx.arc(m.x+Math.sin(tSec*.5+m.ph)*8,m.y,m.r,0,Math.PI*2);ctx.fill()}
  if(state.telegraph>0){ctx.save();ctx.globalAlpha=.55+.35*Math.sin(tSec*14);const ex=waypoints[0].x,ey=waypoints[0].y;const tg=ctx.createRadialGradient(ex,ey,4,ex,ey,54);tg.addColorStop(0,'rgba(255,120,60,.85)');tg.addColorStop(1,'rgba(255,120,60,0)');ctx.fillStyle=tg;ctx.beginPath();ctx.arc(ex,ey,54,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.font='bold 30px "Atkinson Hyperlegible",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!',ex,ey+2);ctx.restore()}
- for(let t of state.towers)drawTower(t);for(let e of state.enemies)drawEnemy(e);drawNapHeist();drawProjectiles();drawEffects();drawPreview();ctx.restore();drawBanner();ctx.restore();
+ for(let o of [...state.towers.map(t=>({y:t.y+18,f:()=>drawTower(t)})),...state.enemies.map(e=>({y:e.y+16,f:()=>drawEnemy(e)}))].sort((a,b)=>a.y-b.y))o.f(); /* batch8.1 depth sort by footprint baseline */drawNapHeist();drawProjectiles();drawEffects();drawPreview();ctx.restore();drawBanner();ctx.restore();
  ctx.drawImage(vigC,0,0,viewW,viewH);
  if(state.leakFlash>0){const lg=ctx.createRadialGradient(viewW/2,viewH/2,viewH*.32,viewW/2,viewH/2,viewH*.78);lg.addColorStop(0,'rgba(255,45,70,0)');lg.addColorStop(1,'rgba(255,45,70,'+Math.min(.6,state.leakFlash*1.1).toFixed(3)+')');ctx.fillStyle=lg;ctx.fillRect(0,0,viewW,viewH)}}
 const EYE_ANCHOR={hair:[30,63.3,16],laser:[30,73.3,16],mortar:[28,71.2,15],grumpy:[56,73.4,17],box:[56,51.3,16],baker:[28,65.2,15],yarn:[28,77.2,15],loong:[26,71.2,15],dj:[56,71.3,16],tuna:[26,81.1,14],static:null,burglar:null,trap:null};
@@ -1492,7 +1492,7 @@ function drawEyes(t){
  const blink=t.blinkT!==undefined&&t.blinkT<.15;
  let dx=0,dy=0;
  if(t.aimX!==undefined){const vx=t.aimX-t.x,vy=t.aimY-t.y,l=Math.hypot(vx,vy)||1;dx=vx/l*1.6;dy=vy/l*1.6}
- const es=1+(t.level-1)*.10,k=94/112*es;
+ const es=1+(t.level-1)*.05,k=62/112*es;
  const bobY=Math.sin((state.animT||0)*2.2+t.x*.05+t.y*.03)*1.6;
  ctx.save();ctx.translate(t.x+(a[0]-56)*k,t.y+bobY+(a[1]-56)*k);ctx.scale(es,es);
  const ex=a[2]*.38*k/es,er=Math.max(2.6,a[2]*.24*k/es);
@@ -1518,9 +1518,9 @@ function drawTower(t){
  if(!REDUCED_MOTION&&(t.type==='laser'||t.type==='static')&&state.waveActive){
   const s=towerStats(t),ch=1-Math.max(0,Math.min(1,(t.cool||0)/(s.rate/(t.buffed||1))));
   if(ch>.55){ctx.save();ctx.globalAlpha=(ch-.55)*1.4;ctx.strokeStyle=t.type==='laser'?'#ff334f':'#8fd0e8';
-   ctx.lineWidth=3;ctx.beginPath();ctx.arc(t.x,t.y-12,10+8*ch,0,Math.PI*2);ctx.stroke();ctx.restore()}}
+   ctx.lineWidth=3;ctx.beginPath();ctx.arc(t.x,t.y-8,7+6*ch,0,Math.PI*2);ctx.stroke();ctx.restore()}}
  ctx.save();
- ctx.save();ctx.globalAlpha=.95;ctx.drawImage(shadowSpr,t.x-36,t.y+10,72,36);ctx.restore();
+ ctx.save();ctx.globalAlpha=.95;ctx.drawImage(shadowSpr,t.x-25,t.y+15,50,22);ctx.restore();
  const sq=1+.16*Math.sin(Math.min(1,t.squash||0)*Math.PI);
  const br=CALM()?1:1+.018*Math.sin((state.animT||0)*2.2+t.x*.05+t.y*.03);
  const bobY=CALM()?0:Math.sin((state.animT||0)*2.2+t.x*.05+t.y*.03)*1.6;
@@ -1533,29 +1533,29 @@ function drawTower(t){
  ctx.translate(t.x-ax*RK[0]*rcCurve,t.y+bobY-ay*RK[0]*rcCurve*.6+RK[1]*rcCurve);
  ctx.rotate(-ax*RK[2]*rcCurve);
  ctx.scale(sq*br,(1-(sq-1)*.7)*br*(1-.05*rcCurve));
- const tsz=94*(1+(t.level-1)*.10);
- const halo=towerHalos[t.type]&&towerHalos[t.type][t.level-1];if(halo){ctx.save();ctx.globalAlpha=.92;const hs=tsz*1.075;ctx.drawImage(halo,-hs/2,-hs/2,hs,hs);ctx.restore()}
+ const tsz=62*(1+(t.level-1)*.05); /* batch8.1: 62px on 60px tile (was 94=1.57 tiles) */
+ const halo=towerHalos[t.type]&&towerHalos[t.type][t.level-1];if(halo){ctx.save();ctx.globalAlpha=.55;const hs=tsz*1.05;ctx.drawImage(halo,-hs/2,-hs/2,hs,hs);ctx.restore()}
  ctx.drawImage(spr,-tsz/2,-tsz/2,tsz,tsz);
  ctx.restore();
- if(t.level>1){ctx.save();for(let i=0;i<t.level;i++){ctx.beginPath();ctx.arc(t.x+(i-(t.level-1)/2)*13,t.y+47,4.5,0,Math.PI*2);ctx.fillStyle='#ffe26b';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke()}ctx.restore()}
- if(t.level>=3){const pl=1+.06*Math.sin((state.animT||0)*3.33);ctx.save();ctx.strokeStyle='rgba(243,183,63,.75)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(t.x,t.y,54*pl,0,Math.PI*2);ctx.stroke();ctx.restore()}
+ if(t.level>1){ctx.save();for(let i=0;i<t.level;i++){ctx.beginPath();ctx.arc(t.x+(i-(t.level-1)/2)*13,t.y+34,4,0,Math.PI*2);ctx.fillStyle='#ffe26b';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke()}ctx.restore()}
+ if(t.level>=3){const pl=1+.06*Math.sin((state.animT||0)*3.33);ctx.save();ctx.strokeStyle='rgba(243,183,63,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(t.x,t.y,31*pl,0,Math.PI*2);ctx.stroke();ctx.restore()}
  if(t.type==='trap'){ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
-  if((t.snapT||0)>0){ctx.font='bold 30px sans-serif';ctx.fillStyle='#ff334f';
-   ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.strokeText('!',t.x+30,t.y-38);ctx.fillText('!',t.x+30,t.y-38)}
+  if((t.snapT||0)>0){ctx.font='bold 22px sans-serif';ctx.fillStyle='#ff334f';
+   ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.strokeText('!',t.x+22,t.y-26);ctx.fillText('!',t.x+22,t.y-26)}
   else if((t.armT||0)<=0){const bob=CALM()?0:Math.sin((state.animT||0)*2.4+t.x)*3;
    ctx.font='bold 17px sans-serif';ctx.fillStyle='#7c5cbf';
-   ctx.fillText('z',t.x+32,t.y-34+bob);ctx.font='bold 13px sans-serif';
-   ctx.fillText('z',t.x+42,t.y-46+bob)}
+   ctx.fillText('z',t.x+23,t.y-24+bob);ctx.font='bold 13px sans-serif';
+   ctx.fillText('z',t.x+31,t.y-34+bob)}
   else{const s=towerStats(t),frac=1-Math.min(1,t.armT/s.rate);
    ctx.strokeStyle='rgba(232,145,58,.9)';ctx.lineWidth=4;
-   ctx.beginPath();ctx.arc(t.x,t.y,42,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);ctx.stroke()}
+   ctx.beginPath();ctx.arc(t.x,t.y,30,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);ctx.stroke()}
   ctx.restore()}
  drawEyes(t);
 }
 function drawEnemy(e){
  const set=enemySprites[e.type],spr=e.flash>0?set.white:set.norm;
  const bob=Math.sin(e.wobble)*3;
- const size=e.type==='boss'?112:(e.type==='toddler'?68:84);
+ const size=e.type==='boss'?84:(e.type==='toddler'?46:56); /* batch8.1 */
  ctx.save();
  ctx.save();ctx.globalAlpha=.95;ctx.drawImage(shadowSpr,e.x-size*.40,e.y+size*.22,size*.80,size*.34);ctx.restore();
  ctx.translate(e.x,e.y+bob);ctx.rotate(Math.sin(e.wobble*.7)*.07);const wad=Math.sin(e.wobble),hitSq=e.flash>0?.18:0;ctx.scale(1+wad*.045+hitSq,1-wad*.045-hitSq*.7);
@@ -1610,7 +1610,7 @@ function drawNapHeist(){const n=state.nap;if(!n)return;const tSec=state.animT||0
 function drawProjectiles(){
  for(let p of state.projectiles){
   const k=Math.min(1,p.age/p.duration),tx=p.target.x,ty=p.target.y;
-  const x=p.startX+(tx-p.startX)*k,y=p.startY+(ty-p.startY)*k-Math.sin(k*Math.PI)*(p.type==='mortar'?70:35);
+  const x=p.startX+(tx-p.startX)*k,y=p.startY+(ty-p.startY)*k-Math.sin(k*Math.PI)*(p.type==='mortar'?70:35);ctx.save();ctx.strokeStyle='rgba(255,243,189,.55)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();const bk=Math.max(0,k-.16);ctx.moveTo(p.startX+(tx-p.startX)*bk,p.startY+(ty-p.startY)*bk-Math.sin(bk*Math.PI)*(p.type==='mortar'?70:35));ctx.lineTo(x,y);ctx.stroke();ctx.restore();
   ctx.save();ctx.translate(x,y);
   if(p.type==='mortar'){ctx.rotate(k*9);ell(ctx,0,0,11,7,'#4f9e5f',2.5)}
   else if(p.type==='box'){ctx.rotate(k*7);rrect(ctx,-8,-8,16,16,3,'#c98d4e',2.5)}
@@ -1652,7 +1652,7 @@ function drawPreview(){
  ctx.beginPath();ctx.arc(hx*CELL+30,hy*CELL+30,s.range,0,Math.PI*2);ctx.fill();ctx.stroke()}
  ctx.fillStyle=bad?'rgba(255,70,90,.45)':'rgba(100,220,170,.42)';
  ctx.fillRect(hx*CELL+3,hy*CELL+3,CELL-6,CELL-6);
- ctx.globalAlpha=.92;ctx.drawImage(towerSprites[state.selectedType][0],hx*CELL-12,hy*CELL-12,84,84);ctx.globalAlpha=1;
+ ctx.globalAlpha=.92;ctx.drawImage(towerSprites[state.selectedType][0],hx*CELL-1,hy*CELL-1,62,62);ctx.globalAlpha=1;
  ctx.restore();
 }
 /* ============================== input & UI ============================== */
@@ -1664,7 +1664,7 @@ let atDefaultView=true;
 const isPortrait=()=>!!(portraitMq&&portraitMq.matches);
 /* portrait: default to a zoomed/cropped board filling ~62% of screen height (drag to pan,
    pinch / zoom-out to 100% for the whole board) instead of a 28%-tall strip */
-function portraitScale(){return Math.min(2.25,Math.max(1.7,(viewH*.62)/(H*fitScale)))}
+function portraitScale(){return Math.min(1.35,Math.max(1.15,(viewH*.42)/(H*fitScale)))} /* batch8.1: less crop, board visible */
 function defaultView(){
  if(!isPortrait()){view.scale=1;view.x=0;view.y=0;return}
  const s=portraitScale(),boardH=H*fitScale*s;
@@ -1701,9 +1701,9 @@ canvas.addEventListener('wheel',ev=>{
 },{passive:false});
 canvas.addEventListener('contextmenu',ev=>{ev.preventDefault();state.selectedType=null;state.selectedTower=null;state.hover=null;state.ghost=null;syncGhost();ui.panel.hidden=true;updateUI()});
 const pointers=new Map();
-let tapCandidate=null,pinchState=null,panState=null,lastTap={t:0,x:0,y:0};
+let tapCandidate=null,pinchState=null,panState=null,lastTap={t:0,x:0,y:0},panVel=null,panRaf=0;function panInertia(){if(!panVel||REDUCED_MOTION)return;const step=()=>{if(!panVel)return;view.x+=panVel.x;view.y+=panVel.y;const ox=view.x,oy=view.y;clampView();if(view.x!==ox)panVel.x=0;if(view.y!==oy)panVel.y=0;panVel.x*=.92;panVel.y*=.92;if(Math.hypot(panVel.x,panVel.y)>.4)panRaf=requestAnimationFrame(step);else panVel=null};panRaf=requestAnimationFrame(step)}
 canvas.addEventListener('pointerdown',ev=>{
- ev.preventDefault();
+ ev.preventDefault();panVel=null;cancelAnimationFrame(panRaf);
  try{canvas.setPointerCapture(ev.pointerId)}catch(e){}
  const s=screenPoint(ev);
  pointers.set(ev.pointerId,s);
@@ -1714,7 +1714,7 @@ canvas.addEventListener('pointerdown',ev=>{
   tapCandidate=null;panState=null;
  }else if(pointers.size===1){
   tapCandidate={id:ev.pointerId,sx:s.x,sy:s.y,t:performance.now(),button:ev.button};
-  panState={id:ev.pointerId,sx:s.x,sy:s.y,vx:view.x,vy:view.y,active:false,force:ev.button===1||ev.button===2};
+  panState={id:ev.pointerId,sx:s.x,sy:s.y,vx:view.x,vy:view.y,active:false,force:ev.button===1||ev.button===2,lx:s.x,ly:s.y,lt:performance.now(),velx:0,vely:0};
  }
 });
 canvas.addEventListener('pointermove',ev=>{
@@ -1734,7 +1734,7 @@ canvas.addEventListener('pointermove',ev=>{
   const dx=s.x-panState.sx,dy=s.y-panState.sy;
   if(!panState.active&&Math.hypot(dx,dy)*fitScale>9){panState.active=true;tapCandidate=null;
    canvas.closest('.stage-wrap').classList.add('panning')}
-  if(panState.active){view.x=panState.vx+dx;view.y=panState.vy+dy;clampView();state.hover=null;return}
+  if(panState.active){view.x=panState.vx+dx;view.y=panState.vy+dy;clampView();const now=performance.now(),dtm=Math.max(1,now-panState.lt);panState.velx=(s.x-panState.lx)/dtm*16;panState.vely=(s.y-panState.ly)/dtm*16;panState.lx=s.x;panState.ly=s.y;panState.lt=now;state.hover=null;return}
  }
  if(ev.pointerType==='mouse'&&pointers.size===0){
   const p=canvasPoint(ev);state.hover={x:Math.floor(p.x/CELL),y:Math.floor(p.y/CELL)};
@@ -1746,7 +1746,7 @@ function endPointer(ev,cancelled){
  if(pointers.size<2)pinchState=null;
  canvas.closest('.stage-wrap').classList.remove('panning');
  if(cancelled||wasPinch){tapCandidate=null;panState=null;return}
- if(panState&&ev.pointerId===panState.id&&panState.active){panState=null;tapCandidate=null;return}
+ if(panState&&ev.pointerId===panState.id&&panState.active){panVel={x:panState.velx,y:panState.vely};panState=null;tapCandidate=null;panInertia();return}
  panState=null;
  if(!tapCandidate||ev.pointerId!==tapCandidate.id)return;
  const s=screenPoint(ev),moved=Math.hypot(s.x-tapCandidate.sx,s.y-tapCandidate.sy);
