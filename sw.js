@@ -101,7 +101,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return; // counters etc. go straight out
+  if (url.origin !== location.origin) return; // cross-origin goes straight out
+  if (url.pathname.startsWith('/api/')) return; // counter API: never cache
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/';
   e.respondWith(isPage ? pageFetch(req) : assetFetch(req));
 });
