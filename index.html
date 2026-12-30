@@ -152,7 +152,7 @@ h2{font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:clamp
   <footer class="foot">
     <p>Free to play · no account · no download needed · installable for offline play<br>
     <a href="tower-defense-game.html">Play the game</a> · <a href="about.html">About</a> · <a href="privacy-policy.html">Privacy Policy</a></p>
-    <p id="catStats">📊 <a href="https://freshinvites.com/stats">Anonymous stats</a> — no cookies, bots included</p>
+    <p id="catStats">📊 <a href="https://freshinvites.com/stats">Anonymous stats</a> — no cookies, known bots filtered</p>
   </footer>
 
 </main>
@@ -211,8 +211,8 @@ h2{font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:clamp
  if(on){const b=document.createElement('p');b.className='chaincat-badge';
   b.textContent='⛓️ CHAINCAT skin unlocked — saved on this device';
   document.querySelector('.free').after(b)}}catch(e){}})();</script>
-<script>(()=>{try{fetch('https://freshinvites.com/api/cat-visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fromFresh:new URLSearchParams(location.search).get('from')==='freshinvites'}),keepalive:true}).catch(()=>{})}catch(e){}})();</script>
-<script>(()=>{try{fetch('https://freshinvites.com/api/stats').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const el=document.getElementById('catStats');if(!el)return;const n=v=>Number(v||0).toLocaleString('en-US');el.textContent='';const a=document.createElement('a');a.href='https://freshinvites.com/stats';a.textContent='Stats ↗';el.append('📊 '+n(d.catGameVisits)+' cat visits · '+n(d.catGamePageviews)+' pageviews · '+n(d.catFromFresh)+' arrived from Fresh Invites · '+n(d.poolSize)+' codes in the pool · '+n(d.visits)+' Fresh visits — anonymous counts, bots included · ',a)}).catch(()=>{})}catch(e){}})();</script>
+<script>(()=>{try{fetch('https://freshinvites.com/api/cat-visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fromFresh:new URLSearchParams(location.search).get('from')==='freshinvites',webdriver:!!navigator.webdriver}),keepalive:true}).catch(()=>{})}catch(e){}})();</script>
+<script>(()=>{try{fetch('https://freshinvites.com/api/stats').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const el=document.getElementById('catStats');if(!el)return;const n=v=>Number(v||0).toLocaleString('en-US');el.textContent='';const a=document.createElement('a');a.href='https://freshinvites.com/stats';a.textContent='Stats ↗';el.append('📊 '+n(d.catToday&&d.catToday.visits)+' cat visits today · '+n(d.catGameVisits)+' total · '+n(d.catToday&&d.catToday.pageviews)+' pageviews today · '+n(d.catFromFresh)+' arrived from Fresh Invites · '+n(d.poolSize)+' codes in the pool · '+n(d.visits)+' Fresh visits — anonymous counts, known bots filtered ('+n(d.catBotHits)+'), daily since Dec 29 · ',a)}).catch(()=>{})}catch(e){}})();</script>
 
 
 
