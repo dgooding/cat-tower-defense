@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>9 Lives: Cat Tower Defense — Free Tower Defense Game, Plays in Your Browser</title>
+<meta name="description" content="Command an army of cats. 13 cat towers, 11 enemy types, 99 waves, 5 rooms, 9 lives. A free tower defense game — no download needed, plays right in your browser, installable for offline play. Daily challenge, endless mode, 12 languages.">
+<link rel="canonical" href="https://cat-tower-defense.com/">
+<meta property="og:image" content="https://cat-tower-defense.com/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="9 Lives: Cat Tower Defense">
+<meta property="og:description" content="Command cats. Stop the waves. Defend the tower. Free, in your browser.">
+<meta property="og:url" content="https://cat-tower-defense.com/">
+<meta name="theme-color" content="#fff8e8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1715">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='7' fill='%23fff8e8'/&gt;&lt;path d='M9 15 8 5l6 4M23 15l1-10-6 4' fill='%23a8d5b5' stroke='%232e2119' stroke-width='2' stroke-linejoin='round'/&gt;&lt;circle cx='16' cy='19' r='9' fill='%23a8d5b5' stroke='%232e2119' stroke-width='2'/&gt;&lt;circle cx='12.5' cy='18' r='1.9' fill='%232e2119'/&gt;&lt;circle cx='19.5' cy='18' r='1.9' fill='%232e2119'/&gt;&lt;path d='M16 22v2' stroke='%232e2119' stroke-width='1.7' stroke-linecap='round'/&gt;&lt;/svg&gt;">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/atkinson-400.woff2) format("woff2")}@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/atkinson-700.woff2) format("woff2")}@font-face{font-family:"Lilita One";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/lilita-one.woff2) format("woff2")}
+:root{color-scheme:light dark;--ink:#251b15;--muted:#67574b;--paper:#fff8e8;--panel:#fffdf7;--edge:#2e2119;--pink:#f46b83;--red:#d83c57;--mint:#71c7a3;--gold:#f3b73f;--blue:#5c9fe8;--shadow:rgba(57,30,15,.22)}
+@media(prefers-color-scheme:dark){:root{--ink:#fff7e9;--muted:#cdbdaf;--paper:#1b1715;--panel:#28211d;--edge:#f1d7bd;--pink:#ff758e;--red:#ff6079;--mint:#79d4ad;--gold:#ffc85d;--blue:#74b6ff;--shadow:rgba(0,0,0,.42)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55;background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--gold) 13%,transparent) 2px,transparent 2px);background-size:24px 24px;overflow-x:hidden}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(14px,3vw,32px)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:50;background:var(--panel);border:2px solid var(--edge);border-radius:8px;padding:8px 12px;font-weight:700}
+/* ---------- hero ---------- */
+.hero{text-align:center;padding-top:clamp(4px,2vw,18px)}
+.mascot{display:block;width:min(216px,52vw);height:auto;margin:0 auto -6px;filter:drop-shadow(0 12px 16px var(--shadow));animation:floaty 3.6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+h1{font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:clamp(2.1rem,8.4vw,4.1rem);line-height:.92;margin:8px 0 10px;color:var(--red);text-shadow:3px 3px 0 color-mix(in srgb,var(--edge) 26%,transparent)}
+.tagline{font-weight:700;font-size:clamp(1rem,3.4vw,1.28rem);margin:0 auto 6px;max-width:30ch}
+.sub{color:var(--muted);font-size:.95rem;margin:0 auto 22px;max-width:46ch}
+.cta{display:inline-block;font-family:"Lilita One",Helvetica,sans-serif;font-size:clamp(1.25rem,4.6vw,1.6rem);text-decoration:none;color:#14261e;background:var(--mint);border:3px solid var(--edge);border-radius:12px;padding:15px 34px;box-shadow:5px 5px 0 var(--edge);transition:transform .08s ease,box-shadow .08s ease}
+.cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--edge)}
+.cta:active{transform:translate(5px,5px);box-shadow:none}
+.cta:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.free{color:var(--muted);font-size:.86rem;margin:14px 0 0}.chaincat-badge{display:inline-block;background:linear-gradient(135deg,#ffe26b,#f3b73f);color:#3a2a1e;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);border-radius:999px;padding:6px 14px;font-weight:900;margin:14px 0 0}
+/* ---------- generic card ---------- */
+section{margin-top:clamp(30px,6vw,52px)}
+h2{font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:clamp(1.4rem,5vw,2rem);text-align:center;margin:0 0 6px}
+.lede{text-align:center;color:var(--muted);margin:0 auto 20px;max-width:52ch;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.stat{background:var(--panel);border:2px solid var(--edge);border-radius:10px;box-shadow:3px 3px 0 var(--edge);padding:14px 10px;text-align:center}
+.stat b{display:block;font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:clamp(1.5rem,5.5vw,2rem);line-height:1.05}
+.stat span{display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.diffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.diff{background:var(--panel);border:2px solid var(--edge);border-radius:11px;box-shadow:4px 4px 0 var(--edge);padding:16px;text-align:center}
+.diff .ico{font-size:2.1rem;line-height:1}
+.diff b{display:block;font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:1.15rem;margin:5px 0 3px}
+.diff small{display:block;color:var(--muted);font-size:.84rem;margin-bottom:9px}
+.diff ul{margin:0;padding:0;list-style:none;font-size:.82rem;font-weight:700}
+.diff li{padding:3px 0;border-top:1px dashed color-mix(in srgb,var(--edge) 26%,transparent)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.howto div{background:color-mix(in srgb,var(--gold) 15%,var(--panel));border:2px solid color-mix(in srgb,var(--edge) 55%,transparent);border-radius:10px;padding:13px 15px;font-size:.9rem}
+.howto b{display:block;font-family:"Lilita One",Helvetica,sans-serif;font-weight:400;font-size:1.5rem;line-height:1}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:0;list-style:none}
+.rooms li{background:var(--panel);border:2px solid var(--edge);border-radius:999px;box-shadow:2px 2px 0 var(--edge);padding:7px 15px;font-size:.86rem;font-weight:700}
+.rooms li:not(:last-child)::after{content:""}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;margin:44px 0 8px;padding-top:20px;border-top:2px dashed color-mix(in srgb,var(--edge) 28%,transparent)}
+.foot a{color:inherit;font-weight:700}
+.final{text-align:center;margin-top:44px}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}.cta{transition:none}}
+#langSel{margin-top:14px;font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer}
+
+/* batch8-aesthetics: storybook hero + quilted cards */
+:root{--blush:#f7c8c4;--sage:#8fbc94;--sage-d:#3f7a4e;--terra:#c96f4a;--terra-d:#9c4a2d;--cream2:#fff3d9}
+body{background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--gold) 16%,transparent) 2px,transparent 2.5px),repeating-linear-gradient(45deg,color-mix(in srgb,var(--terra) 5%,transparent) 0 2px,transparent 2px 56px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--sage) 6%,transparent) 0 2px,transparent 2px 56px),radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--blush) 38%,transparent),transparent 60%);background-size:24px 24px,80px 80px,80px 80px,100% 100%}
+.hero-scene{position:relative;max-width:560px;margin:0 auto 4px;border:3px solid var(--edge);border-radius:190px 190px 22px 22px;overflow:hidden;box-shadow:7px 7px 0 var(--edge);background:linear-gradient(180deg,rgba(255,243,217,.12),rgba(57,30,15,.30)),url(rooms/room0.webp) center 38%/cover no-repeat;aspect-ratio:4/3.1}
+.hero-scene::before,.hero-scene::after{content:"";position:absolute;top:0;bottom:0;width:13%;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--terra) 82%,#000) 0 9px,var(--terra) 9px 18px);opacity:.92;z-index:2}
+.hero-scene::before{left:0;border-radius:0 0 60px 0}
+.hero-scene::after{right:0;border-radius:0 0 0 60px}
+.hero-scene .mascot{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:min(240px,58%);margin:0;z-index:3;animation:heroFloat 3.6s ease-in-out infinite}@keyframes heroFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1.2deg)}50%{transform:translateX(-50%) translateY(-10px) rotate(1.2deg)}}
+.hero-paws{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:1rem;letter-spacing:.7em;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+h1{color:var(--terra-d);text-shadow:3px 3px 0 color-mix(in srgb,var(--gold) 60%,transparent)}
+.tagline{display:inline-block;background:color-mix(in srgb,var(--blush) 42%,var(--panel));border:2px dashed color-mix(in srgb,var(--terra) 55%,transparent);border-radius:999px;padding:7px 18px}
+.cta{background:linear-gradient(180deg,#57c785,#2e9e6b);color:#fff;border-radius:16px;box-shadow:5px 5px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.45)}
+.cta:hover{transform:translate(2px,2px) rotate(-.4deg);box-shadow:3px 3px 0 var(--edge)}
+.tutorial{font-weight:700;color:var(--terra-d);margin:12px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 0;padding:0;list-style:none}
+.badges li{background:var(--panel);border:2px solid var(--edge);border-radius:999px;box-shadow:2px 2px 0 var(--edge);padding:6px 14px;font-size:.85rem;font-weight:700}
+.badges li:nth-child(2n){background:color-mix(in srgb,var(--sage) 30%,var(--panel))}
+.badges li:nth-child(3n){background:color-mix(in srgb,var(--blush) 42%,var(--panel))}
+h2::before,h2::after{content:"🐾";font-size:.62em;vertical-align:.35em;margin:0 .45em;opacity:.75}
+.stat,.diff{background:linear-gradient(180deg,var(--panel),var(--cream2));border-radius:16px;box-shadow:3px 3px 0 var(--edge),inset 0 0 0 2px var(--panel),inset 0 0 0 4px color-mix(in srgb,var(--terra) 32%,transparent)}
+.stat:nth-child(2n){background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--sage) 26%,var(--panel)))}
+.stat:nth-child(3n){background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--blush) 38%,var(--panel)))}
+.diff:nth-child(2){background:linear-gradient(180deg,#fff0c9,var(--cream2));outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+.howto div{background:color-mix(in srgb,var(--blush) 30%,var(--panel));border:2px dashed color-mix(in srgb,var(--terra) 50%,transparent);border-radius:14px}
+.rooms li:nth-child(2n){background:color-mix(in srgb,var(--sage) 30%,var(--panel))}
+.rooms li:nth-child(3n){background:color-mix(in srgb,var(--blush) 42%,var(--panel))}
+.foot{border-top:3px dashed color-mix(in srgb,var(--terra) 45%,transparent)}
+@media(prefers-color-scheme:dark){:root{--cream2:#33291f;--blush:#7a4a52;--terra-d:#f0a37e}.cta{color:#10231a}h1{text-shadow:2px 2px 0 rgba(0,0,0,.55)}}
+@media(prefers-reduced-motion:reduce){.hero-scene .mascot{animation:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#play">Skip to play</a>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-scene"><canvas id="mascot" class="mascot" width="400" height="400" role="img" aria-label="A crowned cat holding a fish — champion of the sacred nap" data-drawn="1"></canvas><div class="hero-paws" aria-hidden="true">🐾🐾🐾</div></div>
+    <h1>9 Lives:<br>Cat Tower Defense</h1>
+    <p class="tagline">Command an army of cats. Stop the waves. Defend the tower.</p>
+    <p class="sub">Household horrors march on the sacred nap spot. Nine lives, thirteen unhinged cats.</p>
+    <p id="play"><a class="cta" href="tower-defense-game.html">▶ Play now</a></p>
+    <p class="tutorial">Tap the fish. That's the tutorial.</p>
+    <p class="free">Free · no download needed · installable for offline play</p>
+    <ul class="badges"><li>📅 Daily challenge</li><li>♾️ Endless boons</li><li>🌐 12 languages</li><li>🐱 No account, ever</li></ul>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">What you're defending</h2>
+    <p class="lede">A full tower defense campaign for one sitting — or a whole evening.</p>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>Cat towers</span></div>
+      <div class="stat"><b>11</b><span>Enemy types</span></div>
+      <div class="stat"><b>99</b><span>Waves</span></div>
+      <div class="stat"><b>9</b><span>Lives</span></div>
+      <div class="stat"><b>5</b><span>Rooms</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s15">
+    <h2 id="s15">More ways to lose the nap</h2>
+    <p class="lede">📅 <b>Daily challenge</b> — same seeded waves for everyone, one scored attempt, a new modifier every day (Double Treats, Fast Enemies, or No Scatter). ♾️ <b>Endless mode</b> after your first win. 💾 Save &amp; resume, per-difficulty records and stars, ⏩ 1×/2×/3× speed, 🌐 12 languages, and 📴 offline play if you install it — no account, no cookies, ever.</p>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">Pick your Cat Lady</h2>
+    <p class="lede">Three difficulties, instant start — no setup screen, no tutorial wall.</p>
+    <div class="diffs">
+      <article class="diff">
+        <div class="ico" aria-hidden="true">😻</div>
+        <b>Casual</b>
+        <small>Plenty of treats, softer horrors.</small>
+        <ul><li>0.85× enemy HP</li><li>1.25× treats earned</li><li>250 treats to start</li></ul>
+      </article>
+      <article class="diff">
+        <div class="ico" aria-hidden="true">🙀</div>
+        <b>Crazy</b>
+        <small>The intended descent into madness.</small>
+        <ul><li>Standard enemy HP</li><li>Standard treats</li><li>200 treats to start</li></ul>
+      </article>
+      <article class="diff">
+        <div class="ico" aria-hidden="true">😾</div>
+        <b>Feral</b>
+        <small>Hungry horrors. Empty wallet.</small>
+        <ul><li>1.3× enemy HP</li><li>0.8× treats earned</li><li>150 treats to start</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">A new battlefield every 5 waves</h2>
+    <p class="lede">Five rooms. Room change refunds cats at 70% to rebuild — nobody stranded.</p>
+    <ul class="rooms">
+      <li>🛋️ Living Room</li>
+      <li>🍳 Kitchen</li>
+      <li>🛏️ Bedroom</li>
+      <li>🛁 Bathroom</li>
+      <li>🪜 Attic</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">How it plays</h2>
+    <div class="howto">
+      <div><b>1</b>Pick a feline defender from the shop. Each cat is its own weapon.</div>
+      <div><b>2</b>Tap a floor tile to place it. Carpet is for enemies only.</div>
+      <div><b>3</b>Send the wave — or call it early for bonus treats.</div>
+    </div>
+  </section>
+
+  <p class="final"><a class="cta" href="tower-defense-game.html">▶ Play 9 Lives: Cat Tower Defense</a></p>
+
+  <footer class="foot">
+    <p>Free to play · no account · no download needed · installable for offline play<br>
+    <a href="tower-defense-game.html">Play the game</a> · <a href="about.html">About</a> · <a href="privacy-policy.html">Privacy Policy</a></p>
+    <p id="catStats">📊 Anonymous stats — no cookies, known bots filtered</p>
+  </footer>
+
+</main>
+
+<script type="module">
+(function(){
+  const cv=document.getElementById('mascot'); if(!cv||!cv.getContext) return;
+  const LILITA='#3a2a1e';
+  function disc(g,x,y,r,f,lw){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=f;g.fill();if(lw){g.lineWidth=lw;g.strokeStyle=LILITA;g.stroke();}}
+  function ell(g,x,y,rx,ry,f,lw){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=f;g.fill();if(lw){g.lineWidth=lw;g.strokeStyle=LILITA;g.stroke();}}
+  function tri(g,a,b,c,d,e,f,fill,lw){g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.lineTo(e,f);g.closePath();g.fillStyle=fill;g.fill();if(lw){g.lineWidth=lw;g.strokeStyle=LILITA;g.stroke();}}
+  try{
+    const g=cv.getContext('2d'); const c=200;
+    g.lineJoin='round'; g.lineCap='round';
+    // tail
+    g.strokeStyle=LILITA;g.lineWidth=30;g.beginPath();g.arc(c-78,c+52,50,Math.PI*.75,Math.PI*1.95);g.stroke();
+    g.strokeStyle='#a8d5b5';g.lineWidth=18;g.beginPath();g.arc(c-78,c+52,50,Math.PI*.75,Math.PI*1.95);g.stroke();
+    // ears
+    tri(g,c-62,c-52,c-48,c-108,c-16,c-64,'#8fd18b',4);tri(g,c-52,c-60,c-46,c-88,c-28,c-64,'#f6a8bb',0);
+    tri(g,c+62,c-52,c+48,c-108,c+16,c-64,'#8fd18b',4);tri(g,c+52,c-60,c+46,c-88,c+28,c-64,'#f6a8bb',0);
+    // body + belly patch
+    disc(g,c,c+20,78,'#a8d5b5',4);
+    ell(g,c-40,c+52,26,20,'rgba(255,255,255,.25)',0);
+    ell(g,c+26,c+32,36,25,'#fffdf7',3);
+    tri(g,c+44,c+22,c+60,c+22,c+52,c+36,'#e45c72',0);
+    // whiskers
+    g.strokeStyle=LILITA;g.lineWidth=3;
+    for(let s=-1;s<=1;s+=2){for(let i=0;i<3;i++){const yy=c+26+i*10-10;g.beginPath();g.moveTo(c+s*62,yy);g.lineTo(c+s*108,yy+(i-1)*6);g.stroke();}}
+    // eyes
+    for(let e=-1;e<=1;e+=2){ell(g,c+e*34,c-8,26,30,'#fff',3);disc(g,c+e*34+6,c-4,11,LILITA,0);disc(g,c+e*30,c-10,4,'#fff',0);}
+    g.strokeStyle=LILITA;g.lineWidth=5;g.beginPath();g.moveTo(c-62,c-40);g.lineTo(c-36,c-32);g.moveTo(c+62,c-40);g.lineTo(c+36,c-32);g.stroke();
+    // crown
+    g.fillStyle='#f3b73f';g.strokeStyle=LILITA;g.lineWidth=4;
+    g.beginPath();g.moveTo(c-36,c-72);g.lineTo(c-36,c-104);g.lineTo(c-18,c-86);g.lineTo(c,c-108);g.lineTo(c+18,c-86);g.lineTo(c+36,c-104);g.lineTo(c+36,c-72);g.closePath();g.fill();g.stroke();
+    disc(g,c,c-108,7,'#e45c72',0);
+    // collar + bell
+    g.strokeStyle='#f3b73f';g.lineWidth=10;g.beginPath();g.arc(c,c+52,46,Math.PI*.15,Math.PI*.85);g.stroke();
+    disc(g,c,c+96,10,'#ffe26b',3);
+    // the fish
+    g.save();g.translate(c+88,c+98);g.rotate(-.5);
+    ell(g,0,0,34,16,'#7ab8d9',3);tri(g,30,0,52,-14,52,14,'#7ab8d9',3);disc(g,-18,0,4,LILITA,0);
+    g.restore();
+    cv.setAttribute('data-drawn','1');
+  }catch(err){
+    // Canvas unavailable — the page is fully readable without the mascot.
+    cv.style.display='none';
+  }
+})();
+</script>
+
+
+<script>(()=>{try{const q=new URLSearchParams(location.search);let on=false;
+ if((q.get('skin')||'').toUpperCase()==='CHAINCAT'){on=true;localStorage.setItem('catTD_skin','CHAINCAT');
+  q.delete('skin');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+ else on=localStorage.getItem('catTD_skin')==='CHAINCAT';
+ if(on){const b=document.createElement('p');b.className='chaincat-badge';
+  b.textContent='⛓️ CHAINCAT skin unlocked — saved on this device';
+  document.querySelector('.free').after(b)}}catch(e){}})();</script>
+<script>(()=>{try{fetch('/api/cat-visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({webdriver:!!navigator.webdriver}),keepalive:true}).catch(()=>{})}catch(e){}})();</script>
+<script>(()=>{try{fetch('/api/stats').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.available)return;const el=document.getElementById('catStats');if(!el)return;const n=v=>Number(v||0).toLocaleString('en-US');el.textContent='📊 '+n(d.today&&d.today.visits)+' cat visits today · '+n(d.visits)+' total · '+n(d.today&&d.today.pageviews)+' pageviews today — anonymous counts, known bots filtered ('+n(d.botHits)+'), daily since Dec 29'}).catch(()=>{})}catch(e){}})();</script>
+
+
+
+
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module">
+/* i18n: 12 languages, auto-detect, switcher, gameplay untouched */
+(()=>{const [_k,_v]=["Treats§Lives§Wave§Scatter§Tower§start§The intended descent into madness.§Pick a feline defender from the shop.§Living Room§Kitchen§Bedroom§Bathroom§Attic§Daily challenge§Endless§Play now§About§Privacy Policy§How it plays§Double Treats§Fast Enemies§No Scatter§CHAINCAT skin unlocked — saved on this device§Free · no download needed · installable for offline play§Tap the fish. That's the tutorial.§Endless boons§12 languages§No account, ever",{"de":"Leckerlis§Leben§Welle§Streuen§Turm§Start§Der gewollte Abstieg in den Wahnsinn.§Wähle einen Katzenverteidiger im Shop.§Wohnzimmer§Küche§Schlafzimmer§Badezimmer§Dachboden§Tägliche Herausforderung§Endlos§Jetzt spielen§Über§Datenschutz§So spielt man§Doppelte Leckerlis§Schnelle Feinde§Kein Streuen§CHAINCAT-Skin freigeschaltet — auf diesem Gerät gespeichert§Kostenlos · kein Download nötig · installierbar für Offline-Spiel§Tippe den Fisch. Das ist das Tutorial.§Endlose Segen§12 Sprachen§Kein Konto, niemals","fr":"Friandises§Vies§Vague§Disperser§Tour§départ§La descente prévue dans la folie.§Choisissez un défenseur félin dans la boutique.§Salon§Cuisine§Chambre§Salle de bain§Grenier§Défi du jour§Sans fin§Jouer§À propos§Confidentialité§Comment jouer§Friandises doubles§Ennemis rapides§Pas de dispersion§Skin CHAINCAT débloqué — enregistré sur cet appareil§Gratuit · aucun téléchargement · installable pour jouer hors ligne§Touchez le poisson. C'est le tutoriel.§Dons sans fin§12 langues§Aucun compte, jamais","ja":"おやつ§ライフ§ウェーブ§ばらまく§タワー§スタート§想定通りの狂気への転落。§ショップで守り猫を選ぼう。§リビング§キッチン§寝室§バスルーム§屋根裏§デイリーチャレンジ§エンドレス§今すぐプレイ§概要§プライバシー§遊び方§おやつ2倍§速い敵§ばらまき禁止§CHAINCATスキン解放 — この端末に保存§無料・ダウンロード不要・オフライン用にインストール可§魚をタップ。それがチュートリアル。§エンドレス恩恵§12言語§アカウント不要、ずっと","es":"Premios§Vidas§Oleada§Esparcir§Torre§inicio§El descenso previsto a la locura.§Elige un defensor felino en la tienda.§Sala de estar§Cocina§Dormitorio§Baño§Ático§Desafío diario§Infinito§Jugar ahora§Acerca de§Privacidad§Cómo se juega§Premios dobles§Enemigos rápidos§Sin dispersar§Aspecto CHAINCAT desbloqueado: guardado en este dispositivo§Gratis · sin descarga · instalable para jugar sin conexión§Toca el pez. Ese es el tutorial.§Dones infinitos§12 idiomas§Sin cuenta, nunca","it":"Premi§Vite§Ondata§Spargi§Torre§inizio§La discesa prevista nella follia.§Scegli un difensore felino dal negozio.§Soggiorno§Cucina§Camera da letto§Bagno§Soffitta§Sfida giornaliera§Infinito§Gioca ora§Info§Privacy§Come si gioca§Premi doppi§Nemici veloci§Niente spargimento§Skin CHAINCAT sbloccata: salvata su questo dispositivo§Gratis · nessun download · installabile per giocare offline§Tocca il pesce. Questo è il tutorial.§Doni infiniti§12 lingue§Nessun account, mai","pt":"Petiscos§Vidas§Onda§Espalhar§Torre§início§A descida prevista à loucura.§Escolha um defensor felino na loja.§Sala de estar§Cozinha§Quarto§Banheiro§Sótão§Desafio diário§Infinito§Jogar agora§Sobre§Privacidade§Como jogar§Petiscos em dobro§Inimigos rápidos§Sem espalhar§Visual CHAINCAT desbloqueado — salvo neste dispositivo§Grátis · sem download · instalável para jogar offline§Toque no peixe. Esse é o tutorial.§Dádivas infinitas§12 idiomas§Sem conta, nunca","nl":"Snoepjes§Levens§Golf§Strooien§Toren§start§De bedoelde afdaling in waanzin.§Kies een kattenverdediger in de winkel.§Woonkamer§Keuken§Slaapkamer§Badkamer§Zolder§Dagelijkse uitdaging§Eindeloos§Speel nu§Over§Privacybeleid§Zo speel je§Dubbele snoepjes§Snelle vijanden§Niet strooien§CHAINCAT-skin ontgrendeld — op dit apparaat opgeslagen§Gratis · geen download nodig · installeerbaar voor offline spelen§Tik op de vis. Dat is de tutorial.§Eindeloze bonussen§12 talen§Nooit een account","pl":"Przysmaki§Życia§Fala§Rozrzuć§Wieża§start§Zamierzone zejście w obłęd.§Wybierz kociego obrońcę ze sklepu.§Salon§Kuchnia§Sypialnia§Łazienka§Strych§Codzienne wyzwanie§Bez końca§Graj teraz§O grze§Prywatność§Jak grać§Podwójne przysmaki§Szybcy wrogowie§Bez rozrzutu§Skórka CHAINCAT odblokowana — zapisana na tym urządzeniu§Za darmo · bez pobierania · można zainstalować do gry offline§Stuknij rybę. To jest samouczek.§Nieskończone dary§12 języków§Bez konta, nigdy","ko":"간식§목숨§웨이브§흩뿌리기§타워§시작§의도된 광기로의 추락.§상점에서 고양이 방어자를 고르세요.§거실§주방§침실§욕실§다락방§데일리 챌린지§무한 모드§지금 플레이§소개§개인정보§플레이 방법§간식 2배§빠른 적§흩뿌리기 금지§CHAINCAT 스킨 해금 — 이 기기에 저장됨§무료 · 다운로드 불필요 · 오프라인 플레이용 설치 가능§물고기를 누르세요. 그게 튜토리얼입니다.§무한 축복§12개 언어§계정 없음, 영원히","zh":"零食§生命§波次§撒零食§塔§开局§预定的疯狂堕落。§从商店选一只防御猫。§客厅§厨房§卧室§浴室§阁楼§每日挑战§无尽模式§立即游玩§关于§隐私政策§玩法§双倍零食§快速敌人§禁止散射§CHAINCAT皮肤已解锁——已保存在此设备§免费 · 无需下载 · 可安装离线玩§点一下鱼。这就是教程。§无尽恩赐§12种语言§永远无需账号","hi":"ट्रीट§जान§वेव§बिखेरें§टावर§शुरुआत§पागलपन में इरादा किया उतरना।§दुकान से बिल्ली रक्षक चुनें।§लिविंग रूम§रसोई§बेडरूम§बाथरूम§अटारी§दैनिक चुनौती§अंतहीन§अभी खेलें§बारे में§गोपनीयता नीति§कैसे खेलें§दोगुने ट्रीट§तेज़ दुश्मन§बिखेरना मना§CHAINCAT स्किन अनलॉक — इस डिवाइस पर सहेजा गया§मुफ़्त · डाउनलोड ज़रूरी नहीं · ऑफ़लाइन खेल के लिए इंस्टॉल करें§मछली दबाएँ। यही ट्यूटोरियल है।§अंतहीन वरदान§12 भाषाएँ§कोई खाता नहीं, कभी नहीं"}],K=_k.split('§'),V=Object.fromEntries(Object.entries(_v).map(([l,s])=>[l,s.split('§')])),P={},L=['en','de','fr','ja','es','it','pt','nl','pl','ko','zh','hi'],D={};for(const l in V)D[l]=Object.fromEntries(K.map((k,i)=>[k,V[l][i]])); /* batch10 joined dict */
+const NAMES={en:'🌐 EN',de:'🌐 DE',fr:'🌐 FR',ja:'🌐 日本語',es:'🌐 ES',it:'🌐 IT',pt:'🌐 PT',nl:'🌐 NL',pl:'🌐 PL',ko:'🌐 한국어',zh:'🌐 中文',hi:'🌐 हिन्दी'};
+let lang='en';try{lang=localStorage.getItem('catLang')||''}catch(e){}
+if(!L.includes(lang)){lang='en';for(const n of (navigator.languages||[navigator.language||'en'])){const p=String(n).toLowerCase().split('-')[0];if(L.includes(p)){lang=p;break}}}
+const sel=document.createElement('select');sel.id='langSel';sel.className='control';sel.setAttribute('aria-label','Language');
+for(const c of L){const o=document.createElement('option');o.value=c;o.textContent=NAMES[c];sel.append(o)}
+sel.value=lang;
+const host=document.querySelector('.controls')||document.querySelector('header')||document.body;host.append(sel);
+const src=new WeakMap(),last=new WeakMap(),asrc=new WeakMap(),alast=new WeakMap();
+function tr(s){if(lang==='en'||!s)return s;const d=D[lang];let out=s;
+ for(const [en,tpl] of (P[lang]||[])){
+  const toks=[...en.matchAll(/\{(n|name)\}/g)].map(m=>m[1]);
+  const parts=en.split(/\{(?:n|name)\}/);
+  let body='';parts.forEach((part,i)=>{body+=part.replace(/([.*+?^${}()|[\]])/g,'\\$1');
+    if(i<toks.length)body+=toks[i]==='n'?'(\\d+)':'(.+?)'});
+  const fill=m=>{let r=tpl;toks.forEach((t,i)=>{let v=m[i+1];
+    if(t==='name')v=d[v]||v; if(t==='n')v=(v.match(/\d+/)||[v])[0];
+    r=r.split('{'+t+'}').join(v)});return r};
+  let m=out.trim().match(new RegExp('^'+body+'$'));
+  if(m)return fill(m);
+  m=out.trim().match(new RegExp('^'+body+'(?=\\s|$)'));
+  if(m)return fill(m)+out.trim().slice(m[0].length)}
+ const t=out.trim();if(d[t])return out.replace(t,d[t]);
+ for(const k of Object.keys(d).sort((a,b)=>b.length-a.length))if(out.includes(k))out=out.split(k).join(d[k]);
+ return out}
+function node(n){if(n.nodeType===3){const cur=n.nodeValue;
+   if(!src.has(n)||cur!==last.get(n))src.set(n,cur);
+   const v=tr(src.get(n));last.set(n,v);if(v!==cur)n.nodeValue=v;return}
+  if(n.nodeType!==1||['SCRIPT','STYLE','SELECT','OPTION','TITLE'].includes(n.tagName))return;
+  for(const a of ['title','aria-label','placeholder','alt']){if(n.hasAttribute&&n.hasAttribute(a)){
+   const cur=n.getAttribute(a),key=a;let m=asrc.get(n)||{},lm=alast.get(n)||{};
+   if(cur!==lm[key])m[key]=cur;const v=tr(m[key]);lm[key]=v;asrc.set(n,m);alast.set(n,lm);
+   if(v!==cur)n.setAttribute(a,v)}}
+  for(const c of [...n.childNodes])node(c)}
+let busy=false;function apply(){if(busy)return;busy=true;obs.disconnect();
+ try{document.documentElement.lang=lang;if(document.head)node(document.head);node(document.body)}catch(e){}
+ obs.observe(document.body,{childList:true,subtree:true,characterData:true});busy=false;try{dispatchEvent(new CustomEvent('cat-lang',{detail:lang}))}catch(e){}}
+const obs=new MutationObserver(()=>apply());
+sel.addEventListener('change',()=>{lang=sel.value;try{localStorage.setItem('catLang',lang)}catch(e){}apply()});
+window.__catTr=tr;apply();})();
+</script>
+</body></html>
